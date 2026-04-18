@@ -1,0 +1,27 @@
+syntax = "v1"
+
+info(
+	title: "订单服务"
+	desc: "订单服务"
+	author: "QianWen"
+	email: "807954140@qq.com"
+	version: "v1"
+)
+
+import (
+	"order/order.api"
+)
+
+//========================> order v1 <========================
+//need login
+@server(
+	prefix: order/v1
+	group: foodOrder
+	jwt: JwtAuth
+)
+service order {
+    @doc "创建菜品订单"
+    @handler createFoodOrder
+    post /foodOrder/createFoodOrder (CreateFoodOrderReq) returns (CreateFoodOrderResp)
+    
+}

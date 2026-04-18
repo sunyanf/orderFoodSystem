@@ -1,0 +1,25 @@
+syntax = "v1"
+
+info(
+	title: "订单服务"
+	desc: "订单服务"
+	author: "QianWen"
+	email: "807954140@qq.com"
+	version: "v1"
+)
+
+type (
+	// 创建订单
+    CreateFoodOrderReq {
+        TableId       int64  `json:"TableId"`		// 桌号
+		StoreId		  int64	 `json:"StoreId"`		// 店铺id
+		IsFood        bool   `json:"isFood"`
+		LiveStartTime int64  `json:"liveStartTime"`
+		LiveEndTime   int64  `json:"liveEndTime"`
+		PeopleNum     int64  `json:"PeopleNum"`		//人数
+		Remark        string `json:"remark"`		
+    }
+    CreateFoodOrderResp {
+		OrderSn string `json:"orderSn"`
+	}
+)
